@@ -1,0 +1,17 @@
+ import collections
+import re
+
+def simple_ai_summarizer(text):
+    # Text ko sentences mein todna
+    sentences = re.split(r'(?<=[.!?]) +', text)
+    if len(sentences) <= 2:
+        return text
+    
+    # Sabse zaroori pehli aur aakhri line nikalna (Revision ke liye best)
+    summary = [sentences[0], sentences[-1]]
+    return " ".join(summary)
+
+# Test karne ke liye ek bada chapter ka paragraph
+test_text = "AI is a part of computer science. It helps machines learn from data. Many students find it hard to revise long chapters. This tool makes revision simple and fast."
+print("Original Text: ", test_text)
+print("\nShort Summary: ", simple_ai_summarizer(test_text))
